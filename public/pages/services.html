@@ -205,10 +205,17 @@
     .service-card.vivid-light .service-number { color: var(--blue-navy); opacity: 0.12; }
     .service-card.vivid-light .service-card-title { color: var(--blue-navy); }
     .service-card.vivid-light .service-tag { background: rgba(255,255,255,0.5); border-color: rgba(2,40,89,0.14); color: var(--blue-navy); }
-    .vivid-blue .service-icon-wrap { color: var(--blue-mid) !important; }
-    .vivid-pink .service-icon-wrap { color: var(--pink) !important; }
-    .vivid-orange .service-icon-wrap { color: var(--orange) !important; }
-    .vivid-sky .service-icon-wrap { color: var(--blue-mid) !important; }
+    /* Cards stay blue; the service's accent shows as the icon color and a top stripe */
+    .service-card.vivid::before {
+      content: ''; position: absolute; left: 0; right: 0; top: 0; bottom: auto; height: 4px; z-index: 2;
+      border-radius: 0; background: linear-gradient(90deg, var(--card-accent) 0%, var(--card-accent) 35%, transparent 100%);
+    }
+    .accent-blue   { --card-accent: var(--purple-light); }
+    .accent-pink   { --card-accent: var(--pink); }
+    .accent-orange { --card-accent: var(--orange); }
+    .accent-light  { --card-accent: var(--gold); }
+    .service-card.vivid .service-icon-wrap { color: var(--card-accent) !important; }
+    .accent-light .service-card.vivid .service-icon-wrap { color: #e0a321 !important; }
     .btn-outline-light { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.6); transition: transform 0.45s var(--spring), opacity 0.3s ease; }
     .btn-outline-light:hover { transform: translateY(-2px); border-color: #fff; }
     /* CTA section */
@@ -292,7 +299,7 @@
           </div>
         </div>
         <div class="service-visual">
-          <div class="service-card vivid vivid-blue">
+          <div class="service-card vivid vivid-deepblue">
             <div class="service-number">01</div>
             <div class="service-icon-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -335,7 +342,7 @@
           </div>
         </div>
         <div class="service-visual">
-          <div class="service-card vivid vivid-pink">
+          <div class="service-card vivid vivid-blue">
             <div class="service-number">02</div>
             <div class="service-icon-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -378,7 +385,7 @@
           </div>
         </div>
         <div class="service-visual">
-          <div class="service-card vivid vivid-orange">
+          <div class="service-card vivid vivid-royal">
             <div class="service-number">03</div>
             <div class="service-icon-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -443,7 +450,6 @@
 
   <!-- BOTTOM CTA -->
   <section class="cta-section vivid vivid-purple">
-    <div class="confetti" aria-hidden="true"></div>
     <div class="container reveal">
       <div class="section-label" style="justify-content: center;">Let's Build Something</div>
       <h2 class="section-title" style="text-align: center;">Ready to <span class="hl">Look Your Best?</span></h2>

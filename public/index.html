@@ -193,6 +193,13 @@
     }
     .service-card:hover { transform: translateY(-6px); }
     .service-card > * { position: relative; z-index: 2; }
+    /* Blue cards; each card's accent color appears only as a top stripe and chip dots */
+    .service-card::before {
+      content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; z-index: 2;
+      background: linear-gradient(90deg, var(--card-accent) 0%, var(--card-accent) 35%, transparent 100%);
+    }
+    .service-card .hl { color: var(--blue-light); }
+    .service-card.vivid-light .hl { color: var(--blue-mid); }
     .service-title {
       font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin-bottom: 14px;
       text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.1;
@@ -208,6 +215,8 @@
       font-weight: bold; text-transform: uppercase; font-size: 0.64rem; letter-spacing: 0.12em;
       background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); color: #fff;
     }
+    .service-chip { display: inline-flex; align-items: center; gap: 7px; }
+    .service-chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--card-accent); }
     .vivid-light .service-chip { background: rgba(255,255,255,0.5); border-color: rgba(2,40,89,0.14); color: var(--blue-navy); }
     .service-link {
       display: inline-flex; align-items: center; gap: 6px; margin-top: 24px;
@@ -715,22 +724,22 @@
         <p class="section-subtitle">Most growing businesses run into the same problem: their marketing doesn't look as good as the work they actually do. With An E fixes that, whether it's how you show up online or how you present yourself to potential clients. Video, 3D, design, social, and paid ads, all under one roof.</p>
       </div>
       <div class="services-grid">
-        <div class="service-card vivid vivid-purple c-purple reveal">
+        <div class="service-card vivid vivid-deepblue reveal" style="--card-accent: var(--purple-light);">
           <h3 class="service-title">Brand <span class="hl">Strategy</span></h3>
           <p class="service-desc">Look as good as you operate. Identity systems and guidelines, plus the pitch decks and presentations you put in front of potential clients.</p>
           <div class="service-chips"><span class="service-chip">Identity</span><span class="service-chip">Guidelines</span><span class="service-chip">Pitch Decks</span></div>
         </div>
-        <div class="service-card vivid vivid-blue c-blue reveal">
+        <div class="service-card vivid vivid-blue reveal" style="--card-accent: var(--pink);">
           <h3 class="service-title">Social Media <span class="hl">Marketing</span></h3>
           <p class="service-desc">A strategy built around your goals and the content to go with it, posted consistently across Instagram, Facebook, TikTok, and LinkedIn.</p>
           <div class="service-chips"><span class="service-chip">Strategy</span><span class="service-chip">Content Calendars</span><span class="service-chip">Community</span></div>
         </div>
-        <div class="service-card vivid vivid-sky vivid-light c-sky reveal">
+        <div class="service-card vivid vivid-sky vivid-light reveal" style="--card-accent: var(--orange);">
           <h3 class="service-title">Content <span class="hl">Creation</span></h3>
           <p class="service-desc">4K video and motion graphics for your feed, 3D visualizations of what hasn't been built yet, and internal graphics that make your presentations and documentation look sharp.</p>
           <div class="service-chips"><span class="service-chip">Video</span><span class="service-chip">3D Visualization</span><span class="service-chip">Internal Graphics</span></div>
         </div>
-        <div class="service-card vivid vivid-orange c-orange reveal">
+        <div class="service-card vivid vivid-royal reveal" style="--card-accent: var(--gold);">
           <h3 class="service-title">Paid <span class="hl">Advertising</span></h3>
           <p class="service-desc">Google and Meta ad campaigns, from search and YouTube to Facebook and Instagram. Targeted, tested, and tied to real leads.</p>
           <div class="service-chips"><span class="service-chip">Google Ads</span><span class="service-chip">Meta Ads</span><span class="service-chip">Retargeting</span></div>

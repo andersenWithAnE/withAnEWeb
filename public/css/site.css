@@ -144,7 +144,7 @@ p { font-family: 'Century Gothic', 'Gill Sans MT', Calibri, Arial, sans-serif; l
    VIVID BANDS
    Full-bleed color sections drawn from the Year One anniversary video:
    purple→magenta, orange→pink, bright blue, sky, and gold panels with
-   confetti, outlined type, white pill tags, and two-tone headlines.
+   outlined type and two-tone headlines.
    Usage: <section class="vivid vivid-purple"> … </section>
    Light bands (sky, gold) add .vivid-light for navy text.
 ===================== */
@@ -181,8 +181,18 @@ p { font-family: 'Century Gothic', 'Gill Sans MT', Calibri, Arial, sans-serif; l
 .vivid.vivid-blue {
   background:
     radial-gradient(ellipse 60% 70% at 100% 0%, rgba(179,220,255,0.55) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 70% at 0% 100%, rgba(129,58,229,0.45) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 70% at 0% 100%, rgba(2,40,89,0.30) 0%, transparent 62%),
     linear-gradient(165deg, #4a8ff9 0%, #3e85f8 50%, #2f6fe0 100%);
+}
+.vivid.vivid-royal {
+  background:
+    radial-gradient(ellipse 60% 70% at 100% 0%, rgba(179,220,255,0.30) 0%, transparent 60%),
+    linear-gradient(160deg, #2d6bd9 0%, #1d4fb0 100%);
+}
+.vivid.vivid-deepblue {
+  background:
+    radial-gradient(ellipse 60% 70% at 100% 0%, rgba(62,133,248,0.45) 0%, transparent 62%),
+    linear-gradient(160deg, #0f4596 0%, #062a62 100%);
 }
 .vivid.vivid-midblue {
   background:
@@ -209,6 +219,7 @@ p { font-family: 'Century Gothic', 'Gill Sans MT', Calibri, Arial, sans-serif; l
 .vivid .section-label::before, .vivid .section-label::after { background: currentColor; }
 .vivid .hl { color: var(--gold); }
 .vivid-orange .hl, .vivid-pink .hl { color: var(--blue-navy); }
+.vivid-purple .hl { color: var(--blue-light); }
 .vivid-light { color: var(--blue-navy); }
 .vivid-light .section-title, .vivid-light h2, .vivid-light h3 { color: var(--blue-navy); }
 .vivid-light p, .vivid-light .section-subtitle { color: rgba(2,40,89,0.82); }
@@ -227,18 +238,6 @@ p { font-family: 'Century Gothic', 'Gill Sans MT', Calibri, Arial, sans-serif; l
   font-size: 0.62rem; letter-spacing: 0.2em; line-height: 1.4;
   box-shadow: 0 2px 6px rgba(2,40,89,0.10), 0 10px 24px -8px rgba(2,40,89,0.28);
 }
-
-/* Confetti: drifts slowly upward along the band edges */
-.confetti {
-  position: absolute; left: 0; right: 0; top: 0; bottom: -360px; z-index: 1;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='360'%3E%3Crect x='30' y='40' width='16' height='6' rx='2' fill='%23fdbf3c' transform='rotate(25 38 43)'/%3E%3Crect x='120' y='92' width='16' height='6' rx='2' fill='%23fc1c6d' transform='rotate(-30 128 95)'/%3E%3Crect x='212' y='30' width='14' height='5' rx='2' fill='%23b3dcff' transform='rotate(60 219 32)'/%3E%3Crect x='300' y='112' width='16' height='6' rx='2' fill='%23f85a24' transform='rotate(15 308 115)'/%3E%3Ccircle cx='410' cy='60' r='4.5' fill='%23fdbf3c'/%3E%3Ccircle cx='64' cy='172' r='4.5' fill='%23fc1c6d'/%3E%3Crect x='160' y='222' width='16' height='6' rx='2' fill='%23813ae5' transform='rotate(-45 168 225)'/%3E%3Crect x='262' y='190' width='14' height='5' rx='2' fill='%23fdbf3c' transform='rotate(80 269 192)'/%3E%3Ccircle cx='362' cy='244' r='4' fill='%23b3dcff'/%3E%3Crect x='440' y='180' width='16' height='6' rx='2' fill='%23fc1c6d' transform='rotate(-15 448 183)'/%3E%3Crect x='92' y='300' width='16' height='6' rx='2' fill='%23f85a24' transform='rotate(40 100 303)'/%3E%3Crect x='200' y='320' width='14' height='5' rx='2' fill='%23b3dcff' transform='rotate(-60 207 322)'/%3E%3Ccircle cx='330' cy='302' r='3.5' fill='%23fdbf3c'/%3E%3Crect x='452' y='312' width='14' height='5' rx='2' fill='%23f85a24' transform='rotate(70 459 314)'/%3E%3Crect x='18' y='252' width='14' height='5' rx='2' fill='%233e85f8' transform='rotate(10 25 254)'/%3E%3C/svg%3E");
-  background-size: 480px 360px;
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.35) 28%, transparent 40%, transparent 60%, rgba(0,0,0,0.35) 72%, #000 100%);
-          mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.35) 28%, transparent 40%, transparent 60%, rgba(0,0,0,0.35) 72%, #000 100%);
-  animation: confettiDrift 48s linear infinite;
-}
-@keyframes confettiDrift { from { transform: translateY(0); } to { transform: translateY(-360px); } }
 
 /* Outlined repeating type behind a band's content */
 .outline-type {
@@ -264,9 +263,6 @@ p { font-family: 'Century Gothic', 'Gill Sans MT', Calibri, Arial, sans-serif; l
 .vivid .btn:focus-visible { outline-color: #fff; }
 .btn:active { transform: translateY(0) scale(0.98); }
 
-@media (prefers-reduced-motion: reduce) {
-  .confetti { animation: none; }
-}
 
 /* SCROLL REVEAL */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
