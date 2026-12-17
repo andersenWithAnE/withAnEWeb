@@ -92,6 +92,10 @@
       font-size: clamp(2.8rem, 5.5vw, 4.5rem);
       color: var(--blue-light); margin-bottom: 24px; line-height: 1.08;
     }
+    /* "Shine" is scaled (see script) to match the width of the line above, forming a block */
+    .hero-title { display: inline-flex; flex-direction: column; align-items: center; }
+    .hero-line { display: block; white-space: nowrap; }
+    .hero-fit { font-size: 2.45em; line-height: 0.92; letter-spacing: -0.01em; padding-bottom: 0.04em; }
     .hero-title .highlight {
       position: relative; display: inline-block;
       background: linear-gradient(100deg, var(--gold) 0%, var(--orange) 50%, var(--pink) 100%);
@@ -112,55 +116,67 @@
     }
     .hero-scroll-line { width: 40px; height: 1px; background: rgba(179,220,255,0.25); }
     /* =====================
-       CLIENTS (Year One celebration band)
+       TRUST BAR
     ===================== */
-    .clients { padding: 112px 0 120px; }
-    .clients .outline-type.top { top: 18px; }
-    .clients .outline-type.bottom { bottom: 10px; }
-    .clients-head {
-      display: flex; flex-direction: column; align-items: center; text-align: center;
-      margin-bottom: 56px;
+    .trust-bar {
+      background: var(--blue-dark); padding: 40px 0;
+      border-bottom: 1px solid rgba(179,220,255,0.08);
     }
-    .clients-head .pill { margin-bottom: 24px; }
-    .clients-head .section-title { font-size: clamp(2.2rem, 4.6vw, 3.4rem); letter-spacing: -0.01em; text-transform: uppercase; }
-    .clients-head .section-subtitle { margin: 0 auto; line-height: 1.7; }
-    .clients-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .client-tile {
-      --client: var(--gold);
-      position: relative; display: flex; flex-direction: column; gap: 6px;
-      padding: 28px 28px 26px; border-radius: var(--radius-lg);
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.24);
-      text-decoration: none; color: #fff;
-      box-shadow: 0 1px 2px rgba(42,10,90,0.12), 0 18px 40px -18px rgba(42,10,90,0.55);
-      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-      transition: transform 0.5s var(--spring), opacity 0.3s ease;
+    .trust-bar-inner {
+      display: flex; flex-direction: column; align-items: center; gap: 24px;
     }
-    .client-tile::before {
-      content: ''; position: absolute; inset: 0; border-radius: inherit;
-      background: rgba(255,255,255,0.12); opacity: 0;
+    .trust-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'Century Gothic', 'Gill Sans MT', Calibri, Arial, sans-serif;
+      font-weight: bold; text-transform: uppercase;
+      font-size: 0.62rem; letter-spacing: 0.18em;
+      color: var(--text-mid); white-space: nowrap;
+    }
+    .trust-label::before, .trust-label::after {
+      content: ''; display: block; width: 24px; height: 1px; background: rgba(179,220,255,0.25);
+    }
+    /* Client quick links: equal cells, hairline dividers via the 1px grid gap */
+    .trust-logos {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; width: 100%;
+      background: rgba(179,220,255,0.08); border: 1px solid rgba(179,220,255,0.08);
+      border-radius: var(--radius-md); overflow: hidden;
+    }
+    .trust-logo-item {
+      --client: var(--blue-light);
+      position: relative; display: flex; align-items: center; justify-content: center;
+      min-height: 96px; padding: 22px 18px; text-align: center;
+      background: var(--blue-dark);
+      font-family: 'Century Gothic', 'Gill Sans MT', Calibri, Arial, sans-serif;
+      font-weight: bold; text-transform: uppercase; text-decoration: none;
+      font-size: 0.76rem; letter-spacing: 0.08em; line-height: 1.3;
+      color: var(--blue-light); opacity: 0.8;
       transition: opacity 0.3s ease;
     }
-    .client-tile:hover, .client-tile:focus-visible { transform: translateY(-6px); }
-    .client-tile:hover::before, .client-tile:focus-visible::before { opacity: 1; }
-    .client-tile:active { transform: translateY(-2px) scale(0.985); }
-    .client-tile:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-    .client-dot {
-      width: 12px; height: 12px; border-radius: 50%; background: var(--client);
-      box-shadow: 0 0 0 4px rgba(255,255,255,0.18); margin-bottom: 14px;
+    .trust-logo-item::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--client); opacity: 0;
+      transition: opacity 0.3s ease;
     }
-    .client-name {
-      position: relative;
-      font-family: 'Century Gothic', 'Gill Sans MT', Calibri, Arial, sans-serif;
-      font-weight: bold; text-transform: uppercase; letter-spacing: 0.04em;
-      font-size: 1.08rem; line-height: 1.2;
+    .trust-logo-item::after {
+      content: ''; position: absolute; left: 28%; right: 28%; bottom: 14px; height: 2px;
+      border-radius: 2px; background: var(--client);
+      transform: scaleX(0); transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .client-work { position: relative; font-size: 0.9rem; line-height: 1.6; color: rgba(255,255,255,0.84); }
-    .client-arrow {
-      position: absolute; top: 26px; right: 26px; width: 18px; height: 18px;
-      color: #fff; opacity: 0.55;
-      transition: transform 0.45s var(--spring), opacity 0.3s ease;
+    .trust-logo-item:hover, .trust-logo-item:focus-visible, .trust-logo-item:active {
+      color: var(--client); opacity: 1;
     }
-    .client-tile:hover .client-arrow, .client-tile:focus-visible .client-arrow { transform: translate(3px, -3px); opacity: 1; }
+    .trust-logo-item:hover::before, .trust-logo-item:focus-visible::before { opacity: 0.06; }
+    .trust-logo-item:active::before { opacity: 0.12; }
+    .trust-logo-item:hover::after, .trust-logo-item:focus-visible::after, .trust-logo-item:active::after { transform: scaleX(1); }
+    .trust-logo-item:focus-visible { outline: 2px solid var(--client); outline-offset: -4px; }
+    .trust-logo-item img {
+      position: relative; display: block; width: auto; height: 34px; max-width: 82%;
+      object-fit: contain;
+      transition: transform 0.45s var(--spring);
+    }
+    .trust-logo-item:hover img, .trust-logo-item:focus-visible img { transform: scale(1.06); }
+    .trust-logo-item:active img { transform: scale(0.98); }
+    .trust-logo-item img.logo-tall { height: 46px; }
     /* =====================
        SERVICES
     ===================== */
@@ -177,18 +193,6 @@
     }
     .service-card:hover { transform: translateY(-6px); }
     .service-card > * { position: relative; z-index: 2; }
-    .service-card .pill { margin-bottom: 28px; }
-    .service-card .service-icon {
-      position: absolute; top: 32px; right: 32px;
-      width: 64px; height: 64px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      background: #fff;
-      box-shadow: 0 2px 6px rgba(1,21,48,0.12), 0 14px 28px -10px rgba(1,21,48,0.45);
-    }
-    .c-purple .service-icon { color: var(--purple); }
-    .c-blue   .service-icon { color: var(--blue-mid); }
-    .c-sky    .service-icon { color: var(--blue-mid); }
-    .c-orange .service-icon { color: var(--orange); }
     .service-title {
       font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin-bottom: 14px;
       text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.1;
@@ -196,7 +200,7 @@
     .service-desc {
       font-size: 0.95rem; line-height: 1.7; max-width: 440px;
     }
-    .service-card.reveal, .client-tile.reveal { transition: opacity 0.7s ease, transform 0.5s var(--spring); }
+    .service-card.reveal { transition: opacity 0.7s ease, transform 0.5s var(--spring); }
     .service-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
     .service-chip {
       padding: 5px 14px; border-radius: 50px;
@@ -304,11 +308,14 @@
     /* =====================
        PROCESS
     ===================== */
-    .process { padding: 120px 0; }
-    .process .outline-type { bottom: -12px; }
-    .process-head { text-align: center; margin-bottom: 72px; display: flex; flex-direction: column; align-items: center; }
-    .process-head .pill { margin-bottom: 20px; }
-    .process-head .section-title { text-transform: uppercase; }
+    .process {
+      padding: 120px 0; position: relative;
+      background:
+        radial-gradient(ellipse 55% 70% at 0% 0%, rgba(62,133,248,0.28) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 65% at 100% 100%, rgba(129,58,229,0.26) 0%, transparent 65%),
+        linear-gradient(160deg, #032f6e 0%, #021d45 100%);
+    }
+    .process-head { text-align: center; margin-bottom: 72px; }
     .process-head .section-subtitle { margin: 0 auto; }
     .process-grid {
       display: grid; grid-template-columns: repeat(4, 1fr);
@@ -331,17 +338,17 @@
       font-family: 'Century Gothic', 'Gill Sans MT', Calibri, Arial, sans-serif;
       font-weight: bold; text-transform: uppercase;
       font-size: 1.3rem; letter-spacing: 0.04em;
-      color: #fff; margin-bottom: 28px;
-      box-shadow: 0 0 0 6px rgba(255,255,255,0.6), 0 16px 32px -10px rgba(2,40,89,0.45);
+      color: var(--blue-light); margin-bottom: 28px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.15);
     }
     .step-1 .process-num { background: linear-gradient(135deg, var(--blue-light), var(--blue-mid)); }
     .step-2 .process-num { background: linear-gradient(135deg, var(--blue-mid), var(--purple)); }
     .step-3 .process-num { background: linear-gradient(135deg, var(--purple), var(--pink)); }
     .step-4 .process-num { background: linear-gradient(135deg, var(--pink), var(--orange)); }
-    .process-title { font-size: 1.05rem; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .process-title { font-size: 1rem; color: var(--blue-light); margin-bottom: 12px; }
     .process-desc {
       font-family: 'Century Gothic', Arial, sans-serif;
-      font-size: 0.9rem; line-height: 1.7;
+      font-size: 0.88rem; color: var(--text-mid); line-height: 1.7;
     }
     /* =====================
        WORK
@@ -602,7 +609,7 @@
       .process-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
       .process-grid::after { display: none; }
       .work-grid { grid-template-columns: repeat(2, 1fr); }
-      .clients-grid { grid-template-columns: repeat(2, 1fr); }
+      .trust-logos { grid-template-columns: repeat(3, 1fr); }
       .testimonials-grid { grid-template-columns: 1fr 1fr; }
       .contact-inner { grid-template-columns: 1fr; gap: 48px; }
     }
@@ -614,9 +621,8 @@
       .services-grid { grid-template-columns: 1fr; }
       .process-grid { grid-template-columns: 1fr; }
       .work-grid { grid-template-columns: 1fr; }
-      .clients-grid { grid-template-columns: 1fr; }
+      .trust-logos { grid-template-columns: repeat(2, 1fr); }
       .service-card { padding: 32px 28px; }
-      .service-card .service-icon { width: 52px; height: 52px; top: 26px; right: 24px; }
       .testimonials-grid { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; }
       .cta-box { padding: 48px 28px; }
@@ -663,73 +669,39 @@
     <div class="container">
       <div class="hero-content">
 
-        <div class="hero-badge">Celebrating Year One</div>
         <h1 class="hero-title">
-          A Year of Making<br/>Our Clients <span class="highlight">Shine</span>
+          <span class="hero-line" id="heroLine">Helping Businesses</span>
+          <span class="highlight hero-fit" id="heroFit">Shine</span>
         </h1>
         <p class="hero-desc">
-          Six fantastic clients, 500+ graphics, and 93,399 views on social. Thank you to every brand that trusted us to help them look their best.
+          Embedded marketing for businesses that need consistent, high-quality content and design.
         </p>
         <div class="hero-actions">
-          <a href="#clients" class="btn btn-primary">
-            Meet Our Clients
+          <a href="pages/contact.html" class="btn btn-primary">
+            Start a Project
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-          <a href="pages/contact.html" class="btn btn-outline" style="color:rgba(179,220,255,0.85);border-color:rgba(179,220,255,0.35);">
-            Start a Project
+          <a href="pages/work.html" class="btn btn-outline" style="color:rgba(179,220,255,0.85);border-color:rgba(179,220,255,0.35);">
+            See Our Work
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== CLIENTS: YEAR ONE ==================== -->
-  <section class="clients vivid vivid-purple" id="clients">
-    <div class="confetti" aria-hidden="true"></div>
-    <div class="outline-type top" aria-hidden="true">Year One &nbsp; Year One &nbsp; Year One &nbsp; Year One</div>
+  <!-- ==================== TRUST BAR ==================== -->
+  <section class="trust-bar">
     <div class="container">
-      <div class="clients-head reveal">
-        <span class="pill">Celebrating Year One</span>
-        <h2 class="section-title">Here's to the Clients<br/><span class="hl">Who Made It Happen</span></h2>
-        <p class="section-subtitle">Six fantastic brands trusted us with how they show up, online and in front of their own clients. Here's what we made together.</p>
-      </div>
-      <div class="clients-grid">
-        <a href="pages/bowdark.html" class="client-tile reveal" style="--client: var(--blue-light);">
-          <span class="client-dot"></span>
-          <span class="client-name">Bowdark Consulting</span>
-          <span class="client-work">Graphics, animated explainers, a YouTube ad, and lead-gen campaigns</span>
-          <svg class="client-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
-        <a href="pages/zach.html" class="client-tile reveal" style="--client: var(--pink);">
-          <span class="client-dot"></span>
-          <span class="client-name">Zach Theater</span>
-          <span class="client-work">A logo animation package seen on stage and online</span>
-          <svg class="client-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
-        <a href="pages/nexii.html" class="client-tile reveal" style="--client: var(--mint);">
-          <span class="client-dot"></span>
-          <span class="client-name">Nexii Construction</span>
-          <span class="client-work">Social video, 3D pre-visualizations, and internal graphics</span>
-          <svg class="client-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
-        <a href="pages/chandler.html" class="client-tile reveal" style="--client: var(--gold);">
-          <span class="client-dot"></span>
-          <span class="client-name">Chandler Studios</span>
-          <span class="client-work">A new website and pages of copy telling their story</span>
-          <svg class="client-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
-        <a href="pages/tutoring.html" class="client-tile reveal" style="--client: var(--orange);">
-          <span class="client-dot"></span>
-          <span class="client-name">The Tutoring Center</span>
-          <span class="client-work">Social strategy, 4K video, and custom motion graphics</span>
-          <svg class="client-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
-        <a href="pages/vitalstretch.html" class="client-tile reveal" style="--client: var(--gold);">
-          <span class="client-dot"></span>
-          <span class="client-name">The Vital Stretch</span>
-          <span class="client-work">Social strategy, 4K video, and animated brand elements</span>
-          <svg class="client-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-        </a>
+      <div class="trust-bar-inner">
+        <span class="trust-label">Trusted by brands like</span>
+        <div class="trust-logos">
+          <a href="pages/bowdark.html" class="trust-logo-item" style="--client: var(--blue-mid);"><img src="brand_assets/clientLogo_bowdark_white.webp" alt="Bowdark Consulting" loading="lazy" decoding="async" /></a>
+          <a href="pages/chandler.html" class="trust-logo-item" style="--client: var(--gold);"><img src="brand_assets/clientLogo_chandler_white.webp" alt="Chandler Studios" loading="lazy" decoding="async" /></a>
+          <a href="pages/zach.html" class="trust-logo-item" style="--client: var(--pink);"><img src="brand_assets/clientLogo_zach_white.webp" alt="Zach Theater" class="logo-tall" loading="lazy" decoding="async" /></a>
+          <a href="pages/nexii.html" class="trust-logo-item" style="--client: var(--mint);"><img src="brand_assets/clientLogo_nexii_white.webp" alt="Nexii Construction" loading="lazy" decoding="async" /></a>
+          <a href="pages/tutoring.html" class="trust-logo-item" style="--client: var(--gold);"><img src="brand_assets/clientLogo_tutoring_white.webp" alt="The Tutoring Center" class="logo-tall" loading="lazy" decoding="async" /></a>
+          <a href="pages/vitalstretch.html" class="trust-logo-item" style="--client: var(--purple-light);"><img src="brand_assets/clientLogo_vitalstretch_white.webp" alt="The Vital Stretch" class="logo-tall" loading="lazy" decoding="async" /></a>
+        </div>
       </div>
     </div>
   </section>
@@ -744,37 +716,21 @@
       </div>
       <div class="services-grid">
         <div class="service-card vivid vivid-purple c-purple reveal">
-          <div class="service-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.22 4.22l2.83 2.83m9.9 9.9 2.83 2.83M2 12h4m12 0h4M4.22 19.78l2.83-2.83m9.9-9.9 2.83-2.83"/></svg>
-          </div>
-          <span class="pill">Service 01</span>
           <h3 class="service-title">Brand <span class="hl">Strategy</span></h3>
           <p class="service-desc">Look as good as you operate. Identity systems and guidelines, plus the pitch decks and presentations you put in front of potential clients.</p>
           <div class="service-chips"><span class="service-chip">Identity</span><span class="service-chip">Guidelines</span><span class="service-chip">Pitch Decks</span></div>
         </div>
         <div class="service-card vivid vivid-blue c-blue reveal">
-          <div class="service-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 18h4"/></svg>
-          </div>
-          <span class="pill">Service 02</span>
           <h3 class="service-title">Social Media <span class="hl">Marketing</span></h3>
           <p class="service-desc">A strategy built around your goals and the content to go with it, posted consistently across Instagram, Facebook, TikTok, and LinkedIn.</p>
           <div class="service-chips"><span class="service-chip">Strategy</span><span class="service-chip">Content Calendars</span><span class="service-chip">Community</span></div>
         </div>
         <div class="service-card vivid vivid-sky vivid-light c-sky reveal">
-          <div class="service-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-          </div>
-          <span class="pill">Service 03</span>
           <h3 class="service-title">Content <span class="hl">Creation</span></h3>
           <p class="service-desc">4K video and motion graphics for your feed, 3D visualizations of what hasn't been built yet, and internal graphics that make your presentations and documentation look sharp.</p>
           <div class="service-chips"><span class="service-chip">Video</span><span class="service-chip">3D Visualization</span><span class="service-chip">Internal Graphics</span></div>
         </div>
         <div class="service-card vivid vivid-orange c-orange reveal">
-          <div class="service-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-          </div>
-          <span class="pill">Service 04</span>
           <h3 class="service-title">Paid <span class="hl">Advertising</span></h3>
           <p class="service-desc">Google and Meta ad campaigns, from search and YouTube to Facebook and Instagram. Targeted, tested, and tied to real leads.</p>
           <div class="service-chips"><span class="service-chip">Google Ads</span><span class="service-chip">Meta Ads</span><span class="service-chip">Retargeting</span></div>
@@ -840,12 +796,10 @@
   </section>
 
   <!-- ==================== PROCESS ==================== -->
-  <section class="process vivid vivid-sky vivid-light" id="process">
-    <div class="confetti" aria-hidden="true"></div>
-    <div class="outline-type" aria-hidden="true">Discover &nbsp; Strategize &nbsp; Create &nbsp; Optimize</div>
+  <section class="process" id="process">
     <div class="container">
       <div class="process-head reveal">
-        <span class="pill">How We Work</span>
+        <div class="section-label">How We Work</div>
         <h2 class="section-title">Our Process</h2>
         <p class="section-subtitle">A clear, collaborative approach that keeps you in the loop.</p>
       </div>
@@ -1171,6 +1125,21 @@
   </footer>
 
   <script>
+    // Hero: scale "Shine" so it is exactly as wide as "Helping Businesses"
+    (function fitHero() {
+      const line = document.getElementById('heroLine'), fit = document.getElementById('heroFit');
+      if (!line || !fit) return;
+      const run = () => {
+        fit.style.fontSize = '';
+        const base = parseFloat(getComputedStyle(fit).fontSize);
+        const target = line.getBoundingClientRect().width, cur = fit.getBoundingClientRect().width;
+        if (target && cur) fit.style.fontSize = (base * target / cur) + 'px';
+      };
+      run();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+      window.addEventListener('resize', run);
+    })();
+
     // Navbar scroll effect
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {

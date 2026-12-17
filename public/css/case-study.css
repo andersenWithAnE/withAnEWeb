@@ -115,30 +115,31 @@
 /* "See it live" link-out button */
 .overview-cta svg { width: 16px; height: 16px; }
 
-/* VIVID DELIVERABLES BAND
-   On a case page, the deliverables section sits on a full-color band:
-   <section class="project-section vivid vivid-purple"> */
-.project-section.vivid { padding: 112px 0; }
-.vivid .deliverables-header { display: flex; flex-direction: column; align-items: center; }
-.vivid .deliverables-header .pill { margin-bottom: 20px; }
-.vivid .deliverables-header .section-title { text-transform: uppercase; }
-.vivid .deliverable-card {
-  background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.26);
-  box-shadow: 0 1px 2px rgba(1,21,48,0.10), 0 22px 44px -22px rgba(1,21,48,0.55);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  transition: opacity 0.7s ease, transform 0.5s var(--spring);
+/* CLIENT ACCENT AS DETAIL
+   Client pages stay in With An E blues; each client's accent color shows up
+   in the details (eyebrows, icons, card edges, tags, a soft glow), never as
+   the main surface or button color. */
+.btn-primary {
+  background: var(--blue-mid); color: var(--blue-light);
+  box-shadow: 0 2px 6px rgba(1,21,48,0.18), 0 12px 28px -10px rgba(62,133,248,0.55);
 }
-.vivid .deliverable-card:hover { border-color: rgba(255,255,255,0.5); transform: translateY(-6px); }
-.vivid .deliverable-icon {
-  background: #fff; border: none; color: var(--accent);
-  box-shadow: 0 10px 22px -10px rgba(1,21,48,0.45);
+.btn-primary:hover { background: #2a72e8; }
+.project-section.accent-glow {
+  background-image:
+    radial-gradient(ellipse 45% 60% at 100% 0%, rgba(var(--accent-rgb),0.13) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 70% at 0% 100%, rgba(62,133,248,0.14) 0%, transparent 70%);
 }
-.vivid .deliverable-title { color: #fff; }
-.vivid-light .deliverable-card { background: rgba(255,255,255,0.42); border-color: rgba(255,255,255,0.7); }
-.vivid-light .deliverable-card:hover { border-color: #fff; }
-.vivid-light .deliverable-title { color: var(--blue-navy); }
-.vivid-sky .deliverable-icon { color: var(--blue-mid); }
-.vivid-gold .deliverable-icon { color: var(--orange); }
+.deliverable-card { position: relative; overflow: hidden; }
+.deliverable-card::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent) 0%, rgba(var(--accent-rgb),0.15) 70%, transparent 100%);
+}
+.deliverable-icon { background: rgba(var(--accent-rgb),0.16); border-color: rgba(var(--accent-rgb),0.4); }
+.project-info-card { position: relative; overflow: hidden; }
+.project-info-card::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(180deg, var(--accent), rgba(var(--accent-rgb),0.1));
+}
 
 /* MORE WORK */
 .more-work-section { padding: 80px 0; background: var(--blue-dark); }

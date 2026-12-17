@@ -184,6 +184,12 @@ p { font-family: 'Century Gothic', 'Gill Sans MT', Calibri, Arial, sans-serif; l
     radial-gradient(ellipse 60% 70% at 0% 100%, rgba(129,58,229,0.45) 0%, transparent 62%),
     linear-gradient(165deg, #4a8ff9 0%, #3e85f8 50%, #2f6fe0 100%);
 }
+.vivid.vivid-midblue {
+  background:
+    radial-gradient(ellipse 70% 90% at 90% 0%, rgba(179,220,255,0.22) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 0% 100%, rgba(2,40,89,0.22) 0%, transparent 60%),
+    linear-gradient(170deg, #4689f8 0%, #3e85f8 50%, #3479ec 100%);
+}
 .vivid.vivid-sky {
   background:
     radial-gradient(ellipse 55% 70% at 100% 0%, rgba(62,133,248,0.45) 0%, transparent 62%),

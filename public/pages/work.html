@@ -40,12 +40,17 @@
       mask-image: radial-gradient(ellipse 80% 80% at 50% 30%, black 40%, transparent 100%);
     }
     .page-hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .page-hero-content .pill { margin-bottom: 22px; }
     .page-hero-content .section-title { font-size: clamp(2.4rem, 5vw, 3.8rem); text-transform: uppercase; letter-spacing: -0.01em; }
     .page-hero-content .section-subtitle { margin: 0 auto; max-width: 620px; line-height: 1.7; }
     .project-card { transition: transform 0.5s var(--spring), opacity 0.3s ease; }
     .project-card:focus-within { transform: translateY(-6px); }
-    .project-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+    /* Whole card is the link: the "View Details" anchor stretches over the card */
+    .project-card { position: relative; cursor: pointer; }
+    .project-link::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: 24px; }
+    .project-card:hover .project-link { gap: 10px; }
+    .project-card:active { transform: translateY(-3px) scale(0.99); }
+    .project-link:focus-visible { outline: none; }
+    .project-card:has(.project-link:focus-visible) { outline: 2px solid var(--blue-light); outline-offset: 4px; }
     /* PAGE-SPECIFIC: WORK */
     .portfolio-section {
       padding: 80px 0 100px;
@@ -226,7 +231,7 @@
     <div class="confetti" aria-hidden="true"></div>
     <div class="container">
       <div class="page-hero-content reveal">
-        <span class="pill">Our Work &middot; Year One</span>
+        <div class="section-label">Our Work</div>
         <h1 class="section-title">Six Fantastic Clients.<br/><span class="hl">One Big Year.</span></h1>
         <p class="section-subtitle">Logo animations, 3D pre-visualizations, a new website, 4K social video, and YouTube ads. Here's what we made together.</p>
       </div>
