@@ -17,7 +17,7 @@
   <link rel="icon" type="image/x-icon" href="./brand_assets/isoE_lightBlue.svg">
 
   <meta property="og:title" content="With An E Creative | Digital Marketing Studio" />
-  <meta property="og:description" content="Full service digital marketing for businesses of all sizes." />
+  <meta property="og:description" content="With An E Creative makes companies look their best: 4K video, 3D visualization, graphics, social media, and Google &amp; Meta ads." />
   <meta property="og:image" content="https://withanecreative.com/brand_assets/isoE_lightBlue.svg/">
   <meta property="og:url" content="https://withanecreative.com/" />
   <meta property="og:type" content="website" />
@@ -192,14 +192,32 @@
     .accent-light .service-number { color: var(--blue-light); }
     .accent-light .service-icon-wrap { background: rgba(179,220,255,0.1); color: var(--blue-light); }
     .accent-light .service-tag { border-color: rgba(179,220,255,0.25); color: var(--blue-light); }
+    /* Vivid visual cards */
+    .service-card.vivid { background-color: transparent; border: none; padding: 56px 40px 48px;
+      box-shadow: 0 1px 2px rgba(1,21,48,0.25), 0 30px 60px -26px rgba(1,21,48,0.8);
+      transition: transform 0.5s var(--spring); }
+    .service-card.vivid:hover { transform: translateY(-6px) rotate(-0.4deg); }
+    .service-card.vivid > *:not(.service-number) { position: relative; z-index: 2; }
+    .service-card.vivid .service-number { z-index: 2; color: #fff; opacity: 0.22; }
+    .service-card.vivid .service-icon-wrap { background: #fff; box-shadow: 0 2px 6px rgba(1,21,48,0.12), 0 14px 28px -10px rgba(1,21,48,0.45); }
+    .service-card.vivid .service-card-title { color: #fff; }
+    .service-card.vivid .service-tag { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.32); color: #fff; }
+    .service-card.vivid-light .service-number { color: var(--blue-navy); opacity: 0.12; }
+    .service-card.vivid-light .service-card-title { color: var(--blue-navy); }
+    .service-card.vivid-light .service-tag { background: rgba(255,255,255,0.5); border-color: rgba(2,40,89,0.14); color: var(--blue-navy); }
+    .vivid-blue .service-icon-wrap { color: var(--blue-mid) !important; }
+    .vivid-pink .service-icon-wrap { color: var(--pink) !important; }
+    .vivid-orange .service-icon-wrap { color: var(--orange) !important; }
+    .vivid-sky .service-icon-wrap { color: var(--blue-mid) !important; }
+    .btn-outline-light { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.6); transition: transform 0.45s var(--spring), opacity 0.3s ease; }
+    .btn-outline-light:hover { transform: translateY(-2px); border-color: #fff; }
     /* CTA section */
     .cta-section {
-      background: var(--off-white);
-      padding: 100px 0;
+      padding: 112px 0;
       text-align: center;
     }
     .cta-section .section-title { margin-bottom: 16px; }
-    .cta-section p { margin-bottom: 40px; color: var(--text-mid); font-size: 1rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .cta-section p { margin-bottom: 40px; font-size: 1rem; max-width: 480px; margin-left: auto; margin-right: auto; }
     .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
     @media (max-width: 900px) {
       .service-grid { grid-template-columns: 1fr; gap: 48px; }
@@ -246,7 +264,7 @@
       <div class="page-hero-content reveal">
         <div class="section-label">What We Do</div>
         <h1 class="section-title">Services Built for<br>Modern Brands</h1>
-        <p class="section-subtitle">We combine bold creative thinking with data-driven strategy to deliver results that matter.</p>
+        <p class="section-subtitle">From 4K video and 3D visualization to Google and Meta ads, we make companies look their best, online and in front of potential clients.</p>
       </div>
     </div>
   </section>
@@ -260,13 +278,13 @@
           <h2 class="service-title">Brand Strategy</h2>
           <div class="service-desc">
             <p>Your brand is more than a logo. We dig deep into your business, your audience, and your competitive landscape to build a brand identity that is unmistakably you. From positioning and messaging to visual systems, we create the solid foundations for growth.</p>
-            <p>Our process starts with getting to know you. Everything we build is tailored to your identity and goals. The result is a scalable, cohesive brand system that works from your website to your social media.</p>
+            <p>Our process starts with getting to know you. Everything we build is tailored to your identity and goals, and it carries through to how you present yourself to potential clients: pitch decks, sales presentations, and proposals that look as good as the work behind them.</p>
           </div>
           <ul class="service-deliverables">
             <li>Brand Identity System</li>
             <li>Brand Guidelines</li>
             <li>Logo Design &amp; Variations</li>
-            <li>Messaging Framework</li>
+            <li>Pitch Decks &amp; Sales Presentations</li>
             <li>Competitor Analysis</li>
           </ul>
           <div class="service-cta">
@@ -274,7 +292,7 @@
           </div>
         </div>
         <div class="service-visual">
-          <div class="service-card">
+          <div class="service-card vivid vivid-blue">
             <div class="service-number">01</div>
             <div class="service-icon-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -284,7 +302,7 @@
             <div class="service-card-title">Brand Strategy</div>
             <div class="service-tags">
               <span class="service-tag">Identity</span>
-              <span class="service-tag">Positioning</span>
+              <span class="service-tag">Presentations</span>
               <span class="service-tag">Messaging</span>
               <span class="service-tag">Visual System</span>
             </div>
@@ -302,14 +320,14 @@
           <div class="service-label">Service 02</div>
           <h2 class="service-title">Social Media Marketing</h2>
           <div class="service-desc">
-            <p>Social media is where your brand's personality lives and breathes. We develop organic and paid strategies tailored to each platform, building content calendars that keep your feed consistent, engaging, and on-brand.</p>
-            <p>Beyond content, we manage your community, respond to comments, engage with followers, and nurture the relationships that turn audiences into advocates. Layered with paid social campaigns and monthly analytics reports, you always know exactly how your brand is performing and where we're headed next.</p>
+            <p>Social media is where your brand's personality lives and breathes. We build a strategy tailored to Instagram, Facebook, TikTok, and LinkedIn, then create the content to match, from 4K video to bespoke motion graphics, all on a content calendar that keeps your feed consistent and on-brand.</p>
+            <p>Beyond content, we manage your community, respond to comments, engage with followers, and nurture the relationships that turn audiences into advocates. Layered with Meta ad campaigns and monthly analytics reports, you always know exactly how your brand is performing and where we're headed next.</p>
           </div>
           <ul class="service-deliverables">
             <li>Content Strategy &amp; Calendar</li>
             <li>Community Management</li>
             <li>Platform Growth</li>
-            <li>Paid Social Campaigns</li>
+            <li>Meta Ad Campaigns</li>
             <li>Monthly Analytics Reports</li>
           </ul>
           <div class="service-cta">
@@ -317,7 +335,7 @@
           </div>
         </div>
         <div class="service-visual">
-          <div class="service-card">
+          <div class="service-card vivid vivid-pink">
             <div class="service-number">02</div>
             <div class="service-icon-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -327,7 +345,7 @@
             <div class="service-card-title">Social Media</div>
             <div class="service-tags">
               <span class="service-tag">Organic</span>
-              <span class="service-tag">Paid Social</span>
+              <span class="service-tag">Meta Ads</span>
               <span class="service-tag">Community</span>
               <span class="service-tag">Analytics</span>
             </div>
@@ -345,22 +363,22 @@
           <div class="service-label">Service 03</div>
           <h2 class="service-title">Content Creation</h2>
           <div class="service-desc">
-            <p>Our team handles the full content production pipeline, from concept to final delivery. We've produced motion graphics packages for clients like Zach Theater, video podcast content for Bowdark Consulting, and more, all proven to drive engagement.</p>
-            <p>Whether you need video content for a product launch, photography for a rebrand, or motion graphics for your social feed, we bring a director's eye and a strategist's mind to every project. Our copy team ensures every word earns its place, and our social media assets are built to perform across every platform.</p>
+            <p>We focus on three things, and we do them all in house. <strong>Video:</strong> high-quality 4K footage, editing, and motion graphics, like the logo animation package we built for Zach Theater and the explainers and YouTube ad we make for Bowdark.</p>
+            <p><strong>3D visualization:</strong> photorealistic renders that show what hasn't been built yet, like the pre-visualizations we create for Nexii's name-brand clients. <strong>Internal graphics:</strong> presentations, documentation, and sales materials that make your team look as polished in the meeting room as you do online.</p>
           </div>
           <ul class="service-deliverables">
-            <li>Video Production &amp; Editing</li>
-            <li>Motion Graphics</li>
-            <li>Visualization &amp; Rendering</li>
+            <li>4K Video Production &amp; Editing</li>
+            <li>Motion Graphics &amp; Animated Explainers</li>
+            <li>3D Visualization &amp; Rendering</li>
+            <li>Internal Graphics for Presentations &amp; Documentation</li>
             <li>Copywriting</li>
-            <li>Social Media Assets</li>
           </ul>
           <div class="service-cta">
             <a href="contact.html" class="btn btn-primary" style="background: var(--orange); box-shadow: 0 4px 20px rgba(248,90,36,0.3);">Get Started</a>
           </div>
         </div>
         <div class="service-visual">
-          <div class="service-card">
+          <div class="service-card vivid vivid-orange">
             <div class="service-number">03</div>
             <div class="service-icon-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -369,10 +387,10 @@
             </div>
             <div class="service-card-title">Content Creation</div>
             <div class="service-tags">
-              <span class="service-tag">Video</span>
+              <span class="service-tag">4K Video</span>
+              <span class="service-tag">3D Visualization</span>
+              <span class="service-tag">Internal Graphics</span>
               <span class="service-tag">Motion</span>
-              <span class="service-tag">Visualization</span>
-              <span class="service-tag">Copy</span>
             </div>
           </div>
         </div>
@@ -388,13 +406,13 @@
           <div class="service-label">Service 04</div>
           <h2 class="service-title">Paid Advertising</h2>
           <div class="service-desc">
-            <p>Paid media is one of the fastest ways to accelerate growth. We manage campaigns across Meta (Facebook &amp; Instagram), Google, and YouTube, handling everything from audience targeting and creative to bid strategy and budget allocation. Our goal is always a strong, sustainable ROAS that ties directly to your business objectives.</p>
-            <p>We don't set it and forget it. Every campaign is actively monitored and optimized, with retargeting layers that keep your brand in front of warm audiences throughout the funnel. Monthly performance reports give you full visibility into spend, results, and our strategic recommendations going forward.</p>
+            <p>We run paid campaigns on the two platforms that matter most: <strong>Google Ads</strong> (Search, Display, and YouTube) and <strong>Meta Ads</strong> (Facebook and Instagram). We handle everything from audience targeting and ad creative to bidding and budget, and because we make the creative in house, your ads look as good as the rest of your brand.</p>
+            <p>We don't set it and forget it. Every campaign is actively monitored and optimized, with retargeting that keeps you in front of warm audiences, and we work alongside your sales team so campaigns turn into real leads. Monthly reports give you full visibility into spend and results.</p>
           </div>
           <ul class="service-deliverables">
-            <li>Meta (Facebook &amp; Instagram) Ads</li>
-            <li>Google Ads</li>
-            <li>YouTube Advertising</li>
+            <li>Google Ads: Search, Display &amp; YouTube</li>
+            <li>Meta Ads: Facebook &amp; Instagram</li>
+            <li>In-House Ad Creative</li>
             <li>Retargeting Campaigns</li>
             <li>Performance Reporting</li>
           </ul>
@@ -403,7 +421,7 @@
           </div>
         </div>
         <div class="service-visual">
-          <div class="service-card">
+          <div class="service-card vivid vivid-sky vivid-light">
             <div class="service-number">04</div>
             <div class="service-icon-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -412,10 +430,10 @@
             </div>
             <div class="service-card-title">Paid Advertising</div>
             <div class="service-tags">
+              <span class="service-tag">Google Ads</span>
               <span class="service-tag">Meta Ads</span>
-              <span class="service-tag">Google</span>
               <span class="service-tag">YouTube</span>
-              <span class="service-tag">ROAS</span>
+              <span class="service-tag">Lead Gen</span>
             </div>
           </div>
         </div>
@@ -424,14 +442,15 @@
   </section>
 
   <!-- BOTTOM CTA -->
-  <section class="cta-section reveal">
-    <div class="container">
-      <div class="section-label" style="justify-content: center;">Let's Build Something</div>
-      <h2 class="section-title" style="text-align: center;">Ready to Get Started?</h2>
+  <section class="cta-section vivid vivid-purple">
+    <div class="confetti" aria-hidden="true"></div>
+    <div class="container reveal">
+      <span class="pill">Let's Build Something</span>
+      <h2 class="section-title" style="text-align: center; margin-top: 20px;">Ready to <span class="hl">Look Your Best?</span></h2>
       <p style="text-align: center; margin-bottom: 0;">Tell us about your brand and let's figure out the right path forward together.</p>
       <div class="cta-buttons">
-        <a href="contact.html" class="btn btn-primary">Contact Us</a>
-        <a href="work.html" class="btn btn-outline">See Our Work</a>
+        <a href="contact.html" class="btn btn-light">Contact Us</a>
+        <a href="work.html" class="btn btn-outline-light">See Our Work</a>
       </div>
     </div>
   </section>
@@ -442,7 +461,7 @@
       <div class="footer-main">
         <div class="footer-brand">
           <img src="../brand_assets/fullLogo_fullColor.webp" alt="With An E Creative" />
-          <p class="footer-tagline">A boutique digital marketing studio crafting bold brands and campaigns that get results.</p>
+          <p class="footer-tagline">A boutique creative studio that makes companies look their best, online and in front of potential clients.</p>
           <div class="footer-socials">
             <a href="https://www.instagram.com/withane_creative/" class="footer-social" aria-label="Instagram">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>

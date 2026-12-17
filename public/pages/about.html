@@ -17,7 +17,7 @@
   <link rel="icon" type="image/x-icon" href="./brand_assets/isoE_lightBlue.svg">
 
   <meta property="og:title" content="With An E Creative | Digital Marketing Studio" />
-  <meta property="og:description" content="Full service digital marketing for businesses of all sizes." />
+  <meta property="og:description" content="With An E Creative makes companies look their best: 4K video, 3D visualization, graphics, social media, and Google &amp; Meta ads." />
   <meta property="og:image" content="https://withanecreative.com/brand_assets/isoE_lightBlue.svg/">
   <meta property="og:url" content="https://withanecreative.com/" />
   <meta property="og:type" content="website" />
@@ -142,6 +142,23 @@
       font-family: 'Century Gothic', 'Gill Sans MT', Calibri, Arial, sans-serif;
     }
     .philosophy-card p { font-size: 0.92rem; }
+    /* Philosophy on a vivid band */
+    .about-section.vivid { padding: 112px 0; }
+    .vivid .philosophy-header { display: flex; flex-direction: column; align-items: center; }
+    .vivid .philosophy-header .pill { margin-bottom: 20px; }
+    .vivid .philosophy-header .section-title { text-transform: uppercase; }
+    .vivid .philosophy-card {
+      background: rgba(255,255,255,0.13); border-color: rgba(255,255,255,0.26);
+      box-shadow: 0 1px 2px rgba(42,10,90,0.12), 0 22px 44px -22px rgba(42,10,90,0.6);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      transition: transform 0.5s var(--spring);
+    }
+    .vivid .philosophy-card:hover { transform: translateY(-6px); }
+    .vivid .philosophy-card h3 { color: #fff; }
+    .vivid .philosophy-icon { background: #fff !important; border: none !important; box-shadow: 0 10px 22px -10px rgba(1,21,48,0.45); }
+    .vivid .philosophy-card:nth-child(1) .philosophy-icon { color: var(--blue-mid) !important; }
+    .vivid .philosophy-card:nth-child(2) .philosophy-icon { color: var(--pink) !important; }
+    .vivid .philosophy-card:nth-child(3) .philosophy-icon { color: var(--orange) !important; }
     /* Who we serve */
     .serve-grid {
       display: grid;
@@ -313,7 +330,7 @@
       <div class="page-hero-content reveal">
         <div class="section-label">Who We Are</div>
         <h1 class="section-title">Creative Strategy, Rooted<br>in the Heart of DFW</h1>
-        <p class="section-subtitle">We're a boutique digital marketing studio that believes great marketing is equal parts art and science.</p>
+        <p class="section-subtitle">We're a boutique creative studio that makes companies look their best, online and in front of potential clients.</p>
       </div>
     </div>
   </section>
@@ -327,7 +344,7 @@
           <h2 class="section-title">Built to Help Brands Tell Their Stories</h2>
           <p>With An E Creative was founded with a single conviction: that small and mid-sized businesses deserve marketing that's just as bold, smart, and strategic as what the big players get. </p>
           <p>We're an agile studio with true passion for the intersection of art and data. We don't believe in vanity metrics or cookie-cutter campaigns. We believe in understanding your business deeply, then crafting a marketing strategy that's as unique as what you've built.</p>
-          <p>From rebrands and content campaigns to paid media and social strategy, we show up as a real creative partner invested in your growth for the long haul.</p>
+          <p>From 4K video, 3D visualization, and internal graphics to social strategy and Google and Meta ad campaigns, we make our clients look their best, whether that's on a feed or in the room with a potential client. And we show up as a real creative partner invested in your growth for the long haul.</p>
         </div>
         <div class="story-visual">
           <div class="story-card">
@@ -359,10 +376,11 @@
   </section>
 
   <!-- SECTION 2: OUR PHILOSOPHY -->
-  <section class="about-section alt">
+  <section class="about-section vivid vivid-purple">
+    <div class="confetti" aria-hidden="true"></div>
     <div class="container">
       <div class="philosophy-header reveal">
-        <div class="section-label">How We Work</div>
+        <span class="pill">How We Work</span>
         <h2 class="section-title">OUR PROCESS</h2>
         <p class="section-subtitle">Three principles guide every project we take on, from the first discovery call to the final deliverable:</p>
       </div>
@@ -477,13 +495,14 @@
 -->
 
   <!-- BOTTOM CTA -->
-  <section class="cta-section reveal">
-    <div class="container">
-      <div class="section-label" style="justify-content: center;">Start Here</div>
-      <h2 class="section-title" style="text-align: center;">Let's Work Together</h2>
+  <section class="cta-section vivid vivid-orange">
+    <div class="confetti" aria-hidden="true"></div>
+    <div class="container reveal" style="display:flex;flex-direction:column;align-items:center;">
+      <span class="pill">Start Here</span>
+      <h2 class="section-title" style="text-align: center; margin-top: 20px;">Let's Work <span class="hl">Together</span></h2>
       <p style="text-align: center; max-width: 480px; margin: 0 auto 40px;">Ready to build something that actually moves the needle? We'd love to learn about your brand and what you're working toward.</p>
       <div style="display: flex; justify-content: center;">
-        <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+        <a href="contact.html" class="btn btn-light">Get in Touch</a>
       </div>
     </div>
   </section>
@@ -494,7 +513,7 @@
       <div class="footer-main">
         <div class="footer-brand">
           <img src="../brand_assets/fullLogo_fullColor.webp" alt="With An E Creative" />
-          <p class="footer-tagline">A boutique digital marketing studio crafting bold brands and campaigns that get results.</p>
+          <p class="footer-tagline">A boutique creative studio that makes companies look their best, online and in front of potential clients.</p>
           <div class="footer-socials">
             <a href="https://www.instagram.com/withane_creative/" class="footer-social" aria-label="Instagram">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>

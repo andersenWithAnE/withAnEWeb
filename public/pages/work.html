@@ -17,7 +17,7 @@
   <link rel="icon" type="image/x-icon" href="./brand_assets/isoE_lightBlue.svg">
 
   <meta property="og:title" content="With An E Creative | Digital Marketing Studio" />
-  <meta property="og:description" content="Full service digital marketing for businesses of all sizes." />
+  <meta property="og:description" content="With An E Creative makes companies look their best: 4K video, 3D visualization, graphics, social media, and Google &amp; Meta ads." />
   <meta property="og:image" content="https://withanecreative.com/brand_assets/isoE_lightBlue.svg/">
   <meta property="og:url" content="https://withanecreative.com/" />
   <meta property="og:type" content="website" />
@@ -39,7 +39,13 @@
       background-size: 36px 36px;
       mask-image: radial-gradient(ellipse 80% 80% at 50% 30%, black 40%, transparent 100%);
     }
-    .page-hero-content { position: relative; z-index: 1; }
+    .page-hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .page-hero-content .pill { margin-bottom: 22px; }
+    .page-hero-content .section-title { font-size: clamp(2.4rem, 5vw, 3.8rem); text-transform: uppercase; letter-spacing: -0.01em; }
+    .page-hero-content .section-subtitle { margin: 0 auto; max-width: 620px; line-height: 1.7; }
+    .project-card { transition: transform 0.5s var(--spring), opacity 0.3s ease; }
+    .project-card:focus-within { transform: translateY(-6px); }
+    .project-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
     /* PAGE-SPECIFIC: WORK */
     .portfolio-section {
       padding: 80px 0 100px;
@@ -216,12 +222,13 @@
   </nav>
 
   <!-- PAGE HERO -->
-  <section class="page-hero">
+  <section class="page-hero vivid vivid-blue">
+    <div class="confetti" aria-hidden="true"></div>
     <div class="container">
       <div class="page-hero-content reveal">
-        <div class="section-label">Portfolio</div>
-        <h1 class="section-title">Our Work</h1>
-        <p class="section-subtitle">A selection of some of our favorite projects.</p>
+        <span class="pill">Our Work &middot; Year One</span>
+        <h1 class="section-title">Six Fantastic Clients.<br/><span class="hl">One Big Year.</span></h1>
+        <p class="section-subtitle">Logo animations, 3D pre-visualizations, a new website, 4K social video, and YouTube ads. Here's what we made together.</p>
       </div>
     </div>
   </section>
@@ -236,16 +243,16 @@
           <div class="project-hero">
             <div class="project-hero-inner" style="background: url('../brand_assets/bowdarkHero.webp') center/cover no-repeat;"></div>
             <!--<div class="project-watermark">Bowdark</div>-->
-            <span class="project-category-pill">Branding</span>
+            <span class="project-category-pill">Full-Service Marketing</span>
           </div>
           <div class="project-info">
-            <div class="project-cat-label" style="color: var(--blue-mid);">Branding</div>
+            <div class="project-cat-label" style="color: var(--blue-mid);">Embedded Marketing Partner</div>
             <h3 class="project-title">Bowdark Consulting</h3>
-            <p class="project-desc">A comprehensive rebrand for an IT consulting firm. Included new guidelines, static and animated online content, and a social content strategy launch.</p>
+            <p class="project-desc">Internal and external graphics, regular animated explainers, a YouTube ad, and targeted campaigns run with their sales team to generate new leads.</p>
             <div class="project-tags">
-              <span class="project-tag">Brand Identity</span>
-              <span class="project-tag">Guidelines</span>
-              <span class="project-tag">Social Content</span>
+              <span class="project-tag">Graphics</span>
+              <span class="project-tag">Animated Explainers</span>
+              <span class="project-tag">Lead Gen</span>
             </div>
             <a href="bowdark.html" class="project-link">
               View Details
@@ -259,18 +266,18 @@
           <div class="project-hero">
             <div class="project-hero-inner" style="background: url('../brand_assets/zachHero.webp') center/cover no-repeat;"></div>
             <!--<div class="project-watermark">Zach</div>-->
-            <span class="project-category-pill">Content Production</span>
+            <span class="project-category-pill">Logo Animation</span>
           </div>
           <div class="project-info">
-            <div class="project-cat-label" style="color: var(--orange);">Content Production</div>
+            <div class="project-cat-label" style="color: var(--pink);">Logo Animation</div>
             <h3 class="project-title">Zach Theater</h3>
-            <p class="project-desc">A full motion graphics package for one of Austin's premier live theater companies. Included animated logos, motion assets, and video transitions.</p>
+            <p class="project-desc">A logo animation package for one of Austin's premier theaters, seen across their brand in person and online.</p>
             <div class="project-tags">
+              <span class="project-tag">Animated Logos</span>
               <span class="project-tag">Motion Graphics</span>
-              <span class="project-tag">Video</span>
               <span class="project-tag">Social Assets</span>
             </div>
-            <a href="zach.html" class="project-link" style="color: var(--orange);">
+            <a href="zach.html" class="project-link" style="color: var(--pink);">
               View Details
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
@@ -282,16 +289,16 @@
           <div class="project-hero">
             <div class="project-hero-inner" style="background: url('../brand_assets/chandlerHero.webp') center/cover no-repeat;"></div>
             <!--<div class="project-watermark">Chandler</div>-->
-            <span class="project-category-pill">Web Design</span>
+            <span class="project-category-pill">Website &amp; Copy</span>
           </div>
           <div class="project-info">
-            <div class="project-cat-label" style="color: var(--gold);">Web Design &amp; Development</div>
+            <div class="project-cat-label" style="color: var(--gold);">Website &amp; Copywriting</div>
             <h3 class="project-title">Chandler Studios</h3>
-            <p class="project-desc">A bespoke website for a creative studio specializing in high-end collectibles and multimedia art projects. Built for visual impact and seamless UX.</p>
+            <p class="project-desc">A new website for a creative studio, plus pages of original copy that tell their company story.</p>
             <div class="project-tags">
               <span class="project-tag">Web Design</span>
               <span class="project-tag">Development</span>
-              <span class="project-tag">UX</span>
+              <span class="project-tag">Copywriting</span>
             </div>
             <a href="chandler.html" class="project-link" style="color: var(--gold);">
               View Details
@@ -304,16 +311,16 @@
         <article class="project-card">
           <div class="project-hero">
             <div class="project-hero-inner" style="background: url('../brand_assets/nexiiHero.webp') center/cover no-repeat;"></div>
-            <span class="project-category-pill">Visualization</span>
+            <span class="project-category-pill">3D &amp; Video</span>
           </div>
           <div class="project-info">
-            <div class="project-cat-label" style="color: var(--mint);">Architectural Visualization</div>
+            <div class="project-cat-label" style="color: var(--mint);">3D Visualization &amp; Video</div>
             <h3 class="project-title">Nexii Construction</h3>
-            <p class="project-desc">A suite of architectural visualizations and brand support for an eco-friendly construction company.</p>
+            <p class="project-desc">Social media video, 3D pre-visualizations of potential builds for name brands, and internal graphics for presentations and documentation.</p>
             <div class="project-tags">
-              <span class="project-tag">3D Visualization</span>
-              <span class="project-tag">Concept Renderings</span>
-              <span class="project-tag">Brand Support</span>
+              <span class="project-tag">Social Video</span>
+              <span class="project-tag">3D Pre-Visualization</span>
+              <span class="project-tag">Internal Graphics</span>
             </div>
             <a href="nexii.html" class="project-link" style="color: var(--mint);">
               View Details
@@ -331,11 +338,11 @@
           <div class="project-info">
             <div class="project-cat-label" style="color: var(--gold);">Social Media Strategy &amp; Content</div>
             <h3 class="project-title">The Tutoring Center</h3>
-            <p class="project-desc">A social strategy and content refresh that revitalized their pages, driving 200% growth in views and 524% growth in watch time.</p>
+            <p class="project-desc">A comprehensive social strategy with 4K video and custom motion graphics, driving 200% growth in views and 524% growth in watch time.</p>
             <div class="project-tags">
               <span class="project-tag">Social Strategy</span>
-              <span class="project-tag">Content Creation</span>
-              <span class="project-tag">Engagement</span>
+              <span class="project-tag">4K Video</span>
+              <span class="project-tag">Motion Graphics</span>
             </div>
             <a href="tutoring.html" class="project-link" style="color: var(--gold);">
               View Details
@@ -353,11 +360,11 @@
           <div class="project-info">
             <div class="project-cat-label" style="color: var(--purple-light);">Social Media Strategy &amp; Content</div>
             <h3 class="project-title">The Vital Stretch</h3>
-            <p class="project-desc">A new social media partnership revitalizing The Vital Stretch's pages to reach new audiences and boost engagement. Results coming soon.</p>
+            <p class="project-desc">A comprehensive social strategy with 4K video and animated brand elements to reach new audiences. Results coming soon.</p>
             <div class="project-tags">
               <span class="project-tag">Social Strategy</span>
-              <span class="project-tag">Content Creation</span>
-              <span class="project-tag">Engagement</span>
+              <span class="project-tag">4K Video</span>
+              <span class="project-tag">Motion Graphics</span>
             </div>
             <a href="vitalstretch.html" class="project-link" style="color: var(--purple-light);">
               View Details
@@ -384,7 +391,7 @@
       <div class="footer-main">
         <div class="footer-brand">
           <img src="../brand_assets/fullLogo_fullColor.webp" alt="With An E Creative" />
-          <p class="footer-tagline">A boutique digital marketing studio crafting bold brands and campaigns that get results.</p>
+          <p class="footer-tagline">A boutique creative studio that makes companies look their best, online and in front of potential clients.</p>
           <div class="footer-socials">
             <a href="https://www.instagram.com/withane_creative/" class="footer-social" aria-label="Instagram">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>

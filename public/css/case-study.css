@@ -108,6 +108,38 @@
 }
 .video-frame video { display: block; width: 100%; height: auto; background: var(--blue-dark); }
 
+/* YouTube embed inside a video frame */
+.video-frame.embed { aspect-ratio: 16 / 9; background: var(--blue-dark); }
+.video-frame.embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+
+/* "See it live" link-out button */
+.overview-cta svg { width: 16px; height: 16px; }
+
+/* VIVID DELIVERABLES BAND
+   On a case page, the deliverables section sits on a full-color band:
+   <section class="project-section vivid vivid-purple"> */
+.project-section.vivid { padding: 112px 0; }
+.vivid .deliverables-header { display: flex; flex-direction: column; align-items: center; }
+.vivid .deliverables-header .pill { margin-bottom: 20px; }
+.vivid .deliverables-header .section-title { text-transform: uppercase; }
+.vivid .deliverable-card {
+  background: rgba(255,255,255,0.13); border: 1px solid rgba(255,255,255,0.26);
+  box-shadow: 0 1px 2px rgba(1,21,48,0.10), 0 22px 44px -22px rgba(1,21,48,0.55);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: opacity 0.7s ease, transform 0.5s var(--spring);
+}
+.vivid .deliverable-card:hover { border-color: rgba(255,255,255,0.5); transform: translateY(-6px); }
+.vivid .deliverable-icon {
+  background: #fff; border: none; color: var(--accent);
+  box-shadow: 0 10px 22px -10px rgba(1,21,48,0.45);
+}
+.vivid .deliverable-title { color: #fff; }
+.vivid-light .deliverable-card { background: rgba(255,255,255,0.42); border-color: rgba(255,255,255,0.7); }
+.vivid-light .deliverable-card:hover { border-color: #fff; }
+.vivid-light .deliverable-title { color: var(--blue-navy); }
+.vivid-sky .deliverable-icon { color: var(--blue-mid); }
+.vivid-gold .deliverable-icon { color: var(--orange); }
+
 /* MORE WORK */
 .more-work-section { padding: 80px 0; background: var(--blue-dark); }
 .more-work-header { margin-bottom: 40px; }
