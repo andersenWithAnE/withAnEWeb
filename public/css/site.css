@@ -132,6 +132,7 @@ p { font-family: 'Century Gothic', 'Gill Sans MT', Calibri, Arial, sans-serif; l
 .footer-links a:hover { color: var(--blue-light); }
 .footer-bottom { border-top: 1px solid rgba(179,220,255,0.07); padding-top: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
 .footer-copy { font-size: 0.8rem; color: rgba(179,220,255,0.25); }
+.footer-naics { font-size: 0.8rem; color: rgba(179,220,255,0.6); }
 .footer-legal { display: flex; gap: 24px; }
 .footer-legal a { font-size: 0.8rem; color: rgba(179,220,255,0.25); text-decoration: none; transition: var(--transition); }
 .footer-legal a:hover, .footer-legal a:focus-visible { color: var(--blue-light); }
